@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ポートフォリオAI | 実績を入れるだけでLP用コピーを自動生成</title>
+<meta name="description" content="名前・実績・スキルを入力するだけで、魅力的なポートフォリオLP用のコピー文章をAIが自動生成。フリーランス・副業の営業資料作りを時短。">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif;
+    color:#222; line-height:1.7; background:#fff;
+  }
+  a { text-decoration:none; }
+  .container { max-width:960px; margin:0 auto; padding:0 20px; }
+
+  .hero {
+    background: linear-gradient(135deg, #1F1147 0%, #4F46E5 55%, #A855F7 100%);
+    color:#fff; padding:90px 20px 80px; text-align:center; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 15% 25%, rgba(255,255,255,.15), transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(255,255,255,.12), transparent 40%);
+  }
+  .hero-inner{ position:relative; z-index:1; }
+  .badge {
+    display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.5);
+    padding:6px 18px; border-radius:999px; font-size:13px; font-weight:700; letter-spacing:.05em; margin-bottom:24px;
+  }
+  .hero h1 { font-size:clamp(28px,5vw,46px); font-weight:900; margin-bottom:18px; }
+  .hero h1 span { display:block; font-size:.55em; font-weight:700; opacity:.9; margin-bottom:10px; }
+  .hero p.lead { font-size:clamp(15px,2.2vw,19px); opacity:.95; max-width:640px; margin:0 auto 34px; }
+  .cta-btn {
+    display:inline-block; background:#fff; color:#4F46E5; font-weight:800; font-size:17px;
+    padding:16px 40px; border-radius:50px; box-shadow:0 10px 30px rgba(0,0,0,.2); transition:transform .2s;
+  }
+  .cta-btn:hover { transform:translateY(-3px); }
+  .cta-sub { margin-top:14px; font-size:13px; opacity:.85; }
+
+  section { padding:70px 20px; }
+  h2.section-title { text-align:center; font-size:clamp(22px,4vw,32px); font-weight:900; margin-bottom:48px; color:#1F1147; }
+  h2.section-title small { display:block; font-size:14px; font-weight:700; color:#A855F7; margin-bottom:8px; letter-spacing:.1em; }
+
+  .problems { background:#F5F2FF; }
+  .problem-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+  .problem-card {
+    background:#fff; border-radius:16px; padding:32px 24px; box-shadow:0 4px 20px rgba(79,70,229,.1);
+    border-top:4px solid #A855F7;
+  }
+  .problem-card .icon { font-size:34px; margin-bottom:14px; }
+  .problem-card h3 { font-size:17px; margin-bottom:10px; color:#1F1147; }
+  .problem-card p { font-size:14px; color:#555; }
+
+  .feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; }
+  .feature-card {
+    padding:28px 22px; border-radius:16px; background:#fff; border:1px solid #EAE1FF;
+    box-shadow:0 6px 18px rgba(79,70,229,.08); text-align:center;
+  }
+  .feature-card .icon {
+    width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#4F46E5,#A855F7); font-size:28px; margin:0 auto 16px; color:#fff;
+  }
+  .feature-card h3 { font-size:16px; margin-bottom:8px; color:#1F1147; }
+  .feature-card p { font-size:13.5px; color:#555; }
+
+  .pricing { background:#F5F2FF; }
+  .price-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:28px; max-width:760px; margin:0 auto; }
+  .price-card {
+    background:#fff; border-radius:20px; padding:36px 28px; text-align:center; box-shadow:0 6px 24px rgba(79,70,229,.12);
+    border:2px solid transparent; position:relative;
+  }
+  .price-card.recommend { border-color:#A855F7; transform:scale(1.04); }
+  .price-card .tag {
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:#A855F7; color:#fff;
+    font-size:12px; font-weight:700; padding:5px 16px; border-radius:999px;
+  }
+  .price-card h3 { font-size:18px; margin-bottom:10px; color:#1F1147; }
+  .price-card .price { font-size:34px; font-weight:900; color:#4F46E5; margin-bottom:6px; }
+  .price-card .price span { font-size:14px; font-weight:600; color:#888; }
+  .price-card ul { list-style:none; margin:20px 0; text-align:left; font-size:14px; color:#444; }
+  .price-card ul li { padding:6px 0; padding-left:24px; position:relative; }
+  .price-card ul li::before { content:"✓"; position:absolute; left:0; color:#A855F7; font-weight:900; }
+
+  .cta-section {
+    background: linear-gradient(135deg, #1F1147 0%, #4F46E5 55%, #A855F7 100%);
+    color:#fff; text-align:center; padding:80px 20px;
+  }
+  .cta-section h2 { font-size:clamp(22px,4vw,30px); font-weight:900; margin-bottom:16px; }
+  .cta-section p { opacity:.9; margin-bottom:32px; }
+
+  footer { background:#150c30; color:#c9bce0; text-align:center; padding:36px 20px; font-size:13px; }
+  footer a { color:#e0b8d0; }
+
+  @media (max-width:600px){ section{padding:50px 16px;} .hero{padding:70px 16px 60px;} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <span class="badge">💼 PORTFOLIO AI</span>
+    <h1><span>実績を入れるだけで</span>ポートフォリオLP用コピーを自動生成</h1>
+    <p class="lead">名前・実績・スキルを入力するだけで、ヘッドラインから自己紹介文、実績紹介、CTA文言まで一式をAIが数分で作成。営業資料作りの時間を大幅短縮。</p>
+    <a class="cta-btn" href="https://portfolio-ai-jp.fly.dev/" target="_blank">無料で今すぐ試す（無料体験版）</a>
+    <div class="cta-sub">先行登録者には特別価格をご案内予定です</div>
+  </div>
+</header>
+
+<section class="problems">
+  <div class="container">
+    <h2 class="section-title"><small>PROBLEM</small>こんなお悩みありませんか？</h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="icon">📝</div>
+        <h3>ポートフォリオの文章作りが苦手</h3>
+        <p>実績はあるのに、魅力的な言葉にできず埋もれてしまう。</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">⏳</div>
+        <h3>営業資料作りに時間を取られる</h3>
+        <p>案件対応で忙しく、自分のLP作成は後回しになりがち。</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🎯</div>
+        <h3>差別化ポイントが伝わらない</h3>
+        <p>実績の羅列だけで終わり、強みが刺さる言葉になっていない。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title"><small>FEATURE</small>ポートフォリオAIの特徴</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="icon">⌨️</div>
+        <h3>入力するだけでコピー完成</h3>
+        <p>名前・実績・スキルを入れるだけでLP構成一式を自動生成。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🪝</div>
+        <h3>惹きつけるヘッドライン</h3>
+        <p>プロのコピーライティングでファーストビューの離脱を防止。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🏆</div>
+        <h3>実績を魅力的に構成</h3>
+        <p>実績一覧を見出し付きで整理し、説得力のある表現に変換。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🎭</div>
+        <h3>トーンを自由に選択</h3>
+        <p>プロフェッショナル・カジュアル等、雰囲気に合わせて生成。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📩</div>
+        <h3>CTA文言も自動生成</h3>
+        <p>お問い合わせにつながる導線コピーまでまとめて出力。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="container">
+    <h2 class="section-title"><small>PRICING</small>料金プラン</h2>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>ライトプラン</h3>
+        <div class="price">¥1,480<span>/月</span></div>
+        <ul>
+          <li>月10回まで生成</li>
+          <li>基本テンプレート利用</li>
+          <li>メールサポート</li>
+        </ul>
+      </div>
+      <div class="price-card recommend">
+        <span class="tag">人気No.1</span>
+        <h3>スタンダードプラン</h3>
+        <div class="price">¥3,480<span>/月</span></div>
+        <ul>
+          <li>ポートフォリオ生成 無制限</li>
+          <li>全トーン対応</li>
+          <li>複数パターン出力</li>
+          <li>優先サポート</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>あなたの実績を、伝わる言葉に。</h2>
+    <p>先行登録受付中。正式リリース時にお得な情報をいち早くお届けします。</p>
+    <a class="cta-btn" href="https://portfolio-ai-jp.fly.dev/" target="_blank">無料で今すぐ試す（無料体験版）</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 ポートフォリオAI. All rights reserved.</p>
+    <p><a href="mailto:suico415@gmail.com">suico415@gmail.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
